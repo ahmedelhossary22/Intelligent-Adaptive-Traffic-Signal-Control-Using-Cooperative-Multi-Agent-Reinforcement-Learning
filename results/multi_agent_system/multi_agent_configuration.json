@@ -1,0 +1,366 @@
+{
+    "project": "Intelligent Adaptive Traffic Signal Control",
+    "architecture": "CTDE + Neighbor Communication + Hybrid Cooperative Reward",
+    "number_of_agents": 5,
+    "agent_junction_mapping": {
+        "Agent_A1": "A1",
+        "Agent_B0": "B0",
+        "Agent_B1": "B1",
+        "Agent_B2": "B2",
+        "Agent_C1": "C1"
+    },
+    "communication_topology": {
+        "Agent_A1": [
+            "Agent_B1"
+        ],
+        "Agent_B0": [
+            "Agent_B1"
+        ],
+        "Agent_B1": [
+            "Agent_A1",
+            "Agent_B0",
+            "Agent_B2",
+            "Agent_C1"
+        ],
+        "Agent_B2": [
+            "Agent_B1"
+        ],
+        "Agent_C1": [
+            "Agent_B1"
+        ]
+    },
+    "neighbor_message_features": [
+        "queue_mean",
+        "wait_mean",
+        "vehicles_mean",
+        "current_phase"
+    ],
+    "agent_specifications": {
+        "Agent_A1": {
+            "junction_id": "A1",
+            "role": "West Arterial 3-Way Signal Controller (connected to B1)",
+            "neighbors": [
+                "B1"
+            ],
+            "incoming_edges": [
+                "A0A1",
+                "A2A1",
+                "B1A1"
+            ],
+            "outgoing_edges": [
+                "A1A0",
+                "A1A2",
+                "A1B1"
+            ],
+            "local_observation_dim": 11,
+            "cooperative_observation_dim": 15,
+            "local_feature_names": [
+                "queue_A0A1",
+                "queue_A2A1",
+                "queue_B1A1",
+                "wait_A0A1",
+                "wait_A2A1",
+                "wait_B1A1",
+                "vehicles_A0A1",
+                "vehicles_A2A1",
+                "vehicles_B1A1",
+                "current_phase",
+                "green_elapsed_norm"
+            ],
+            "cooperative_feature_names": [
+                "queue_A0A1",
+                "queue_A2A1",
+                "queue_B1A1",
+                "wait_A0A1",
+                "wait_A2A1",
+                "wait_B1A1",
+                "vehicles_A0A1",
+                "vehicles_A2A1",
+                "vehicles_B1A1",
+                "current_phase",
+                "green_elapsed_norm",
+                "nbr_B1_queue_mean",
+                "nbr_B1_wait_mean",
+                "nbr_B1_vehicles_mean",
+                "nbr_B1_current_phase"
+            ],
+            "num_actions": 2,
+            "action_meanings": {
+                "0": "First Green Phase",
+                "1": "Second Green Phase"
+            }
+        },
+        "Agent_B0": {
+            "junction_id": "B0",
+            "role": "South Arterial 3-Way Signal Controller (connected to B1)",
+            "neighbors": [
+                "B1"
+            ],
+            "incoming_edges": [
+                "A0B0",
+                "B1B0",
+                "C0B0"
+            ],
+            "outgoing_edges": [
+                "B0A0",
+                "B0B1",
+                "B0C0"
+            ],
+            "local_observation_dim": 11,
+            "cooperative_observation_dim": 15,
+            "local_feature_names": [
+                "queue_A0B0",
+                "queue_B1B0",
+                "queue_C0B0",
+                "wait_A0B0",
+                "wait_B1B0",
+                "wait_C0B0",
+                "vehicles_A0B0",
+                "vehicles_B1B0",
+                "vehicles_C0B0",
+                "current_phase",
+                "green_elapsed_norm"
+            ],
+            "cooperative_feature_names": [
+                "queue_A0B0",
+                "queue_B1B0",
+                "queue_C0B0",
+                "wait_A0B0",
+                "wait_B1B0",
+                "wait_C0B0",
+                "vehicles_A0B0",
+                "vehicles_B1B0",
+                "vehicles_C0B0",
+                "current_phase",
+                "green_elapsed_norm",
+                "nbr_B1_queue_mean",
+                "nbr_B1_wait_mean",
+                "nbr_B1_vehicles_mean",
+                "nbr_B1_current_phase"
+            ],
+            "num_actions": 2,
+            "action_meanings": {
+                "0": "First Green Phase",
+                "1": "Second Green Phase"
+            }
+        },
+        "Agent_B1": {
+            "junction_id": "B1",
+            "role": "Central 4-Way Hub Signal Controller (connected to A1, B0, B2, C1)",
+            "neighbors": [
+                "A1",
+                "B0",
+                "B2",
+                "C1"
+            ],
+            "incoming_edges": [
+                "A1B1",
+                "B0B1",
+                "B2B1",
+                "C1B1"
+            ],
+            "outgoing_edges": [
+                "B1A1",
+                "B1B0",
+                "B1B2",
+                "B1C1"
+            ],
+            "local_observation_dim": 14,
+            "cooperative_observation_dim": 30,
+            "local_feature_names": [
+                "queue_A1B1",
+                "queue_B0B1",
+                "queue_B2B1",
+                "queue_C1B1",
+                "wait_A1B1",
+                "wait_B0B1",
+                "wait_B2B1",
+                "wait_C1B1",
+                "vehicles_A1B1",
+                "vehicles_B0B1",
+                "vehicles_B2B1",
+                "vehicles_C1B1",
+                "current_phase",
+                "green_elapsed_norm"
+            ],
+            "cooperative_feature_names": [
+                "queue_A1B1",
+                "queue_B0B1",
+                "queue_B2B1",
+                "queue_C1B1",
+                "wait_A1B1",
+                "wait_B0B1",
+                "wait_B2B1",
+                "wait_C1B1",
+                "vehicles_A1B1",
+                "vehicles_B0B1",
+                "vehicles_B2B1",
+                "vehicles_C1B1",
+                "current_phase",
+                "green_elapsed_norm",
+                "nbr_A1_queue_mean",
+                "nbr_A1_wait_mean",
+                "nbr_A1_vehicles_mean",
+                "nbr_A1_current_phase",
+                "nbr_B0_queue_mean",
+                "nbr_B0_wait_mean",
+                "nbr_B0_vehicles_mean",
+                "nbr_B0_current_phase",
+                "nbr_B2_queue_mean",
+                "nbr_B2_wait_mean",
+                "nbr_B2_vehicles_mean",
+                "nbr_B2_current_phase",
+                "nbr_C1_queue_mean",
+                "nbr_C1_wait_mean",
+                "nbr_C1_vehicles_mean",
+                "nbr_C1_current_phase"
+            ],
+            "num_actions": 2,
+            "action_meanings": {
+                "0": "First Green Phase",
+                "1": "Second Green Phase"
+            }
+        },
+        "Agent_B2": {
+            "junction_id": "B2",
+            "role": "North Arterial 3-Way Signal Controller (connected to B1)",
+            "neighbors": [
+                "B1"
+            ],
+            "incoming_edges": [
+                "A2B2",
+                "B1B2",
+                "C2B2"
+            ],
+            "outgoing_edges": [
+                "B2A2",
+                "B2B1",
+                "B2C2"
+            ],
+            "local_observation_dim": 11,
+            "cooperative_observation_dim": 15,
+            "local_feature_names": [
+                "queue_A2B2",
+                "queue_B1B2",
+                "queue_C2B2",
+                "wait_A2B2",
+                "wait_B1B2",
+                "wait_C2B2",
+                "vehicles_A2B2",
+                "vehicles_B1B2",
+                "vehicles_C2B2",
+                "current_phase",
+                "green_elapsed_norm"
+            ],
+            "cooperative_feature_names": [
+                "queue_A2B2",
+                "queue_B1B2",
+                "queue_C2B2",
+                "wait_A2B2",
+                "wait_B1B2",
+                "wait_C2B2",
+                "vehicles_A2B2",
+                "vehicles_B1B2",
+                "vehicles_C2B2",
+                "current_phase",
+                "green_elapsed_norm",
+                "nbr_B1_queue_mean",
+                "nbr_B1_wait_mean",
+                "nbr_B1_vehicles_mean",
+                "nbr_B1_current_phase"
+            ],
+            "num_actions": 2,
+            "action_meanings": {
+                "0": "First Green Phase",
+                "1": "Second Green Phase"
+            }
+        },
+        "Agent_C1": {
+            "junction_id": "C1",
+            "role": "East Arterial 3-Way Signal Controller (connected to B1)",
+            "neighbors": [
+                "B1"
+            ],
+            "incoming_edges": [
+                "B1C1",
+                "C0C1",
+                "C2C1"
+            ],
+            "outgoing_edges": [
+                "C1B1",
+                "C1C0",
+                "C1C2"
+            ],
+            "local_observation_dim": 11,
+            "cooperative_observation_dim": 15,
+            "local_feature_names": [
+                "queue_B1C1",
+                "queue_C0C1",
+                "queue_C2C1",
+                "wait_B1C1",
+                "wait_C0C1",
+                "wait_C2C1",
+                "vehicles_B1C1",
+                "vehicles_C0C1",
+                "vehicles_C2C1",
+                "current_phase",
+                "green_elapsed_norm"
+            ],
+            "cooperative_feature_names": [
+                "queue_B1C1",
+                "queue_C0C1",
+                "queue_C2C1",
+                "wait_B1C1",
+                "wait_C0C1",
+                "wait_C2C1",
+                "vehicles_B1C1",
+                "vehicles_C0C1",
+                "vehicles_C2C1",
+                "current_phase",
+                "green_elapsed_norm",
+                "nbr_B1_queue_mean",
+                "nbr_B1_wait_mean",
+                "nbr_B1_vehicles_mean",
+                "nbr_B1_current_phase"
+            ],
+            "num_actions": 2,
+            "action_meanings": {
+                "0": "First Green Phase",
+                "1": "Second Green Phase"
+            }
+        }
+    },
+    "ctde_architecture": {
+        "execution_input": "per-agent cooperative_observation (local + connected neighbor messages) + action_mask",
+        "training_critic_input": "global_observation (61 dims)",
+        "reward_structure": {
+            "cost_formula": "C_i(t) = w_q * Q_i(t) + w_w * W_i(t)",
+            "local_reward_formula": "r_local_i(t) = clip((-C_i(t) + lambda * (C_i(t-1) - C_i(t))) / reward_scale, -1.0, 1.0)",
+            "shared_reward_formula": "r_shared(t) = mean_j(r_local_j(t))",
+            "cooperative_reward_formula": "r_i(t) = (1 - coop_weight) * r_local_i(t) + coop_weight * r_shared(t)",
+            "local_reward_bounds": [
+                -1.0,
+                1.0
+            ],
+            "parameters": {
+                "queue_weight": 1.0,
+                "waiting_time_weight": 0.05,
+                "improvement_weight": 0.5,
+                "reward_scale": 20.0,
+                "coop_weight": 0.3,
+                "clip_reward": true,
+                "reward_clip_range": [
+                    -1.0,
+                    1.0
+                ]
+            }
+        }
+    },
+    "environment_configuration": {
+        "decision_interval": 5,
+        "yellow_duration": 3,
+        "min_green_duration": 5,
+        "max_steps": 200
+    },
+    "random_seed": 42
+}

@@ -1,0 +1,4 @@
+Coop_Weight,Steps,Simulation_Time,Arrived_Vehicles,Mean_Network_Queue,Total_Local_Reward,Total_Coop_Reward,Agent_B1_Coop_Reward
+0.0,119,592.0,250,1.9915966386554622,-13.85,-13.85,-5.6175
+0.3,119,592.0,250,1.9915966386554622,-13.85,-13.8499,-4.7633
+0.5,119,592.0,250,1.9915966386554622,-13.85,-13.849799999999998,-4.1937

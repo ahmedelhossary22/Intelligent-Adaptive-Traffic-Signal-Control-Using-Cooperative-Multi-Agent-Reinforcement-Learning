@@ -1,0 +1,3 @@
+Controller,Seed,Steps,Simulation_Duration_s,Arrived_Vehicles,Clearance_Rate_Pct,Terminated_Naturally,Total_Coop_Reward,Mean_Network_Queue,Peak_Network_Queue,Total_Switches,Demo_Runtime_s
+Cooperative Double DQN,42,119,592.0,250,100.0,True,-11.3549,1.6134453781512605,6.0,224,46.89035270000022
+CTDE MAPPO,42,123,615.0,250,100.0,True,-11.5924,1.6016260162601625,7.0,305,27.009089799999856

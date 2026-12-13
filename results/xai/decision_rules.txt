@@ -1,0 +1,130 @@
+=== Cooperative Double DQN ===
+[Agent_A1]
+|--- queue_A2A1 <= 0.025
+|   |--- wait_A0A1 <= 0.002
+|   |   |--- vehicles_A2A1 <= 0.075
+|   |   |   |--- class: 1
+|   |   |--- vehicles_A2A1 >  0.075
+|   |   |   |--- class: 1
+|   |--- wait_A0A1 >  0.002
+|   |   |--- class: 0
+|--- queue_A2A1 >  0.025
+|   |--- vehicles_B1A1 <= 0.125
+|   |   |--- class: 0
+|   |--- vehicles_B1A1 >  0.125
+|   |   |--- class: 0
+
+[Agent_B0]
+|--- vehicles_A0B0 <= 0.025
+|   |--- vehicles_C0B0 <= 0.025
+|   |   |--- class: 1
+|   |--- vehicles_C0B0 >  0.025
+|   |   |--- green_elapsed_norm <= 0.325
+|   |   |   |--- class: 1
+|   |   |--- green_elapsed_norm >  0.325
+|   |   |   |--- class: 0
+|--- vehicles_A0B0 >  0.025
+|   |--- current_phase <= 0.500
+|   |   |--- vehicles_B1B0 <= 0.025
+|   |   |   |--- class: 0
+|   |   |--- vehicles_B1B0 >  0.025
+|   |   |   |--- class: 1
+|   |--- current_phase >  0.500
+|   |   |--- vehicles_B1B0 <= 0.075
+|   |   |   |--- class: 0
+|   |   |--- vehicles_B1B0 >  0.075
+|   |   |   |--- class: 1
+
+[Agent_B1]
+|--- wait_B0B1 <= 0.002
+|   |--- queue_B2B1 <= 0.025
+|   |   |--- wait_C1B1 <= 0.002
+|   |   |   |--- class: 1
+|   |   |--- wait_C1B1 >  0.002
+|   |   |   |--- class: 1
+|   |--- queue_B2B1 >  0.025
+|   |   |--- wait_C1B1 <= 0.007
+|   |   |   |--- class: 0
+|   |   |--- wait_C1B1 >  0.007
+|   |   |   |--- class: 1
+|--- wait_B0B1 >  0.002
+|   |--- wait_A1B1 <= 0.005
+|   |   |--- nbr_C1_vehicles_mean <= 0.075
+|   |   |   |--- class: 0
+|   |   |--- nbr_C1_vehicles_mean >  0.075
+|   |   |   |--- class: 0
+|   |--- wait_A1B1 >  0.005
+|   |   |--- class: 1
+
+[Agent_B2]
+|--- vehicles_B1B2 <= 0.075
+|   |--- vehicles_C2B2 <= 0.025
+|   |   |--- nbr_B1_vehicles_mean <= 0.019
+|   |   |   |--- class: 1
+|   |   |--- nbr_B1_vehicles_mean >  0.019
+|   |   |   |--- class: 0
+|   |--- vehicles_C2B2 >  0.025
+|   |   |--- vehicles_C2B2 <= 0.075
+|   |   |   |--- class: 0
+|   |   |--- vehicles_C2B2 >  0.075
+|   |   |   |--- class: 0
+|--- vehicles_B1B2 >  0.075
+|   |--- vehicles_C2B2 <= 0.025
+|   |   |--- vehicles_A2B2 <= 0.075
+|   |   |   |--- class: 1
+|   |   |--- vehicles_A2B2 >  0.075
+|   |   |   |--- class: 1
+|   |--- vehicles_C2B2 >  0.025
+|   |   |--- wait_B1B2 <= 0.007
+|   |   |   |--- class: 0
+|   |   |--- wait_B1B2 >  0.007
+|   |   |   |--- class: 1
+
+[Agent_C1]
+|--- queue_C0C1 <= 0.025
+|   |--- current_phase <= 0.500
+|   |   |--- vehicles_C0C1 <= 0.075
+|   |   |   |--- class: 1
+|   |   |--- vehicles_C0C1 >  0.075
+|   |   |   |--- class: 0
+|   |--- current_phase >  0.500
+|   |   |--- vehicles_C2C1 <= 0.075
+|   |   |   |--- class: 1
+|   |   |--- vehicles_C2C1 >  0.075
+|   |   |   |--- class: 0
+|--- queue_C0C1 >  0.025
+|   |--- class: 0
+
+=== CTDE MAPPO ===
+[Agent_A1]
+|--- current_phase <= 0.500
+|   |--- class: 1
+|--- current_phase >  0.500
+|   |--- class: 0
+
+[Agent_B0]
+|--- current_phase <= 0.500
+|   |--- class: 1
+|--- current_phase >  0.500
+|   |--- vehicles_B1B0 <= 0.175
+|   |   |--- class: 0
+|   |--- vehicles_B1B0 >  0.175
+|   |   |--- class: 1
+
+[Agent_B1]
+|--- nbr_C1_current_phase <= 0.500
+|   |--- class: 1
+|--- nbr_C1_current_phase >  0.500
+|   |--- class: 0
+
+[Agent_B2]
+|--- current_phase <= 0.500
+|   |--- class: 1
+|--- current_phase >  0.500
+|   |--- class: 0
+
+[Agent_C1]
+|--- current_phase <= 0.500
+|   |--- class: 1
+|--- current_phase >  0.500
+|   |--- class: 0

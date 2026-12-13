@@ -1,0 +1,12 @@
+Metric,Value
+Average Network Queue,6.0047846889952154
+Maximum Network Queue,20.0
+Average Active Vehicles,33.55502392344498
+Maximum Active Vehicles,48.0
+Vehicles That Experienced Stopping,188.0
+Total Vehicle Stopped Time,3828.0
+Average Stopped Time Per Vehicle,15.312
+Maximum Individual Stopped Time,63.0
+Total Departed Vehicles,250.0
+Total Arrived Vehicles,250.0
+Simulation Duration,627.0

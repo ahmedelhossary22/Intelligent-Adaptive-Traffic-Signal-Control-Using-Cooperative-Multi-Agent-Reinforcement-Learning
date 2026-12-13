@@ -1,0 +1,5 @@
+Mode,Steps,Simulation_Time,Terminated,Truncated,Arrived_Vehicles,Total_Coop_Reward,Total_Local_Reward,Mean_Network_Queue,Max_Network_Queue,Total_Switches
+hold,200,1001.0,False,True,76,-906.1537,-906.1537,126.005,185.0,0
+random,129,643.0,True,False,250,-33.3625,-33.3625,3.7131782945736433,10.0,214
+adaptive_local,119,592.0,True,False,250,-13.8499,-13.85,1.9915966386554622,6.0,168
+adaptive_cooperative,119,592.0,True,False,250,-13.8499,-13.85,1.9915966386554622,6.0,168

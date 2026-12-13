@@ -1,0 +1,7 @@
+Metric,Value
+Vehicles That Experienced Stopping,188.0
+Vehicles That Did Not Experience Stopping,62.0
+Total Vehicle Stopped Time,3828.0
+Average Stopped Time Per Affected Vehicle,20.361702127659573
+Median Stopped Time Per Affected Vehicle,19.0
+Maximum Individual Stopped Time,63.0
