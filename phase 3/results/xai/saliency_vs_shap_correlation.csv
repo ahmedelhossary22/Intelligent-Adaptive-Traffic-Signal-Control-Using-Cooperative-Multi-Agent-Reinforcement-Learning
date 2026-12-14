@@ -1,0 +1,11 @@
+Model,Agent,Spearman_Rho,P_Value,Top_SHAP_Feature,Top_Saliency_Feature
+Cooperative Double DQN,Agent_A1,0.7499999999999999,0.001280898450935536,vehicles_B1A1,nbr_B1_current_phase
+Cooperative Double DQN,Agent_B0,0.8900807843723618,8.789644181694088e-06,vehicles_A0B0,nbr_B1_current_phase
+Cooperative Double DQN,Agent_B1,0.8424916573971077,5.261425710782631e-09,nbr_B2_current_phase,nbr_C1_current_phase
+Cooperative Double DQN,Agent_B2,0.8749999999999999,1.9522613815941147e-05,vehicles_B1B2,current_phase
+Cooperative Double DQN,Agent_C1,0.7749999999999999,0.0006896453939514363,nbr_B1_current_phase,current_phase
+CTDE MAPPO,Agent_A1,0.9035714285714285,3.880504128799775e-06,current_phase,current_phase
+CTDE MAPPO,Agent_B0,0.8607142857142854,3.8055250226647814e-05,current_phase,current_phase
+CTDE MAPPO,Agent_B1,0.657397107897664,7.912579477733064e-05,current_phase,current_phase
+CTDE MAPPO,Agent_B2,0.8781418413475011,1.6676182723907027e-05,current_phase,current_phase
+CTDE MAPPO,Agent_C1,0.9214285714285713,1.0713172981620745e-06,nbr_B1_current_phase,nbr_B1_current_phase

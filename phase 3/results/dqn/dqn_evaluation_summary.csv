@@ -1,0 +1,9 @@
+Metric,Mean,Std,Min,Max,Unit
+Evaluation Episodes,10.0,0.0,10.0,10.0,Episodes
+Average Cumulative Cooperative Reward,-11.361469999999999,1.0112146678898382,-12.3874,-9.44,Reward
+Average Cumulative Local Reward,-11.3615,1.011243871015625,-12.3875,-9.440000000000001,Reward
+Average Episode Length,120.0,1.4907119849998598,119.0,124.0,Steps
+Average Simulation Duration,598.7,7.587270040447134,592.0,619.0,Seconds
+Vehicle Clearance / Success Rate,100.0,0.0,100.0,100.0,%
+Mean Network Queue,1.6018485135989882,0.14079453140925544,1.3333333333333333,1.7333333333333334,Vehicles
+Execution Time per Episode,1.7338528300024336,0.18830005209676737,1.5740991000056965,2.2078624999994645,Seconds

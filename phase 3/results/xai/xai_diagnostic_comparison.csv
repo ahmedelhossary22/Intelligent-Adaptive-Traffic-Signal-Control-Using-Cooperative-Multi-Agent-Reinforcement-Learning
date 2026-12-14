@@ -1,0 +1,3 @@
+MAPPO_Variant,Mean_Switches_Per_Ep,Mean_Queue,Mean_Coop_Reward,Dominant_XAI_Pattern
+"Baseline (20 PPO updates, switch_penalty=0.00)",302.5,1.74,-12.48,Depth-1 current_phase toggle (4/5 agents)
+"Refined (55 PPO updates, switch_penalty=0.04)",304.6,1.7327668932427027,-12.501009999999999,"current_phase, nbr_A1_current_phase, nbr_B2_current_phase"

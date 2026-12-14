@@ -1,0 +1,4 @@
+Scenario,Previous_Cost,Current_Cost,Expected_Local_Reward,Actual_Local_Reward,Cooperative_Reward,Result
+Congestion Improvement,10.0,8.0,-0.35,-0.35,-0.266,PASS
+Unchanged Congestion,10.0,10.0,-0.5,-0.5,-0.38,PASS
+Congestion Deterioration,8.0,10.0,-0.55,-0.55,-0.418,PASS

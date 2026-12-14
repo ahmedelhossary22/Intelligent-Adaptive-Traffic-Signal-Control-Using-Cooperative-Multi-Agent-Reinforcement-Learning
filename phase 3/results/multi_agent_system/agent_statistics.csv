@@ -1,0 +1,6 @@
+Agent,Junction,Local_Dim,Coop_Dim,Last_Action,Latest_Local_Reward,Latest_Coop_Reward,Episode_Local_Reward,Episode_Coop_Reward,Switch_Count,Interaction_Count
+Agent_A1,A1,11,15,0,0.0,0.0,-2.1375,-2.3272,36,119
+Agent_B0,B0,11,15,0,0.0,0.0,-1.4575,-1.8512,28,119
+Agent_B1,B1,14,30,1,0.0,0.0,-5.6175,-4.7633,45,119
+Agent_B2,B2,11,15,0,0.0,0.0,-2.34,-2.469,28,119
+Agent_C1,C1,11,15,1,0.0,0.0,-2.2975,-2.4392,31,119
