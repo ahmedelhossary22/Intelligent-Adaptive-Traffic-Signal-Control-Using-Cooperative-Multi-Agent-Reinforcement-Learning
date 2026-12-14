@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-13 17:39:43.538160 by Eclipse SUMO randomTrips.py v1_29_0+0000-ce0d1696109
+<!-- generated on 2026-12-14 12:23:59.409299 by Eclipse SUMO randomTrips.py v1_29_0+0000-ce0d1696109
 <configuration>
     <net-file value="d:\HNU\Rl\project\Phase 2\sumo_network\test_network.net.xml"/>
     <route-file value="d:\HNU\Rl\project\Phase 2\sumo_network\test_routes.rou.xml"/>
@@ -9,7 +9,7 @@
 </configuration>
 -->
 
-<!-- generated on 2026-12-13T17:39:43.466301+02:00 by Eclipse SUMO duarouter 1.29.0
+<!-- generated on 2026-12-14T12:23:59.335080+02:00 by Eclipse SUMO duarouter 1.29.0
 <duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
 
     <input>

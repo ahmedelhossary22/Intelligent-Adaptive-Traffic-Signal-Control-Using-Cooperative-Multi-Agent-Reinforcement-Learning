@@ -1,94 +1,76 @@
-# Cooperative Multi-Agent Reinforcement Learning for Adaptive Traffic Signal Control
+# Phase 3 — Cooperative Multi-Agent RL & Explainable AI for Adaptive Traffic Signal Control
 
-A cooperative Multi-Agent Reinforcement Learning (MARL) and Explainable AI (XAI) framework for adaptive urban traffic signal control over an Eclipse SUMO 3×3 grid network (`5` signalized junctions: `A1`, `B0`, `B1`, `B2`, `C1`).
+A cooperative Multi-Agent Reinforcement Learning (MARL) and Explainable AI (XAI) traffic signal control framework over an Eclipse SUMO 3×3 grid (`5` signalized junctions: `A1`, `B0`, `B1`, `B2`, `C1`), trained and evaluated under a like-for-like, leak-free experimental protocol (`100` episodes, `switch_penalty = 0.0`, disjoint validation `VAL_SEED = 999`).
 
 ---
 
-## Project Architecture & Repository Layout
+## Project Architecture & Layout
 
 ```text
-Phase 2/
-├── models/
-│   ├── dqn/
-│   │   ├── cooperative_dqn_best.pt         # Best evaluation checkpoint (Double DQN)
-│   │   └── cooperative_dqn_final.pt        # Final training checkpoint
-│   └── ppo/
-│       ├── ctde_mappo_best.pt              # Best evaluation checkpoint (CTDE MAPPO)
-│       └── ctde_mappo_final.pt             # Final training checkpoint
-├── notebooks/
-│   ├── 01_environment_setup.ipynb          # SUMO & Python environment verification
-│   ├── 02_traffic_simulation.ipynb         # 3x3 network & traffic demand analysis
-│   ├── 03_fixed_time_baseline.ipynb        # Native SUMO fixed-time baseline benchmark
-│   ├── 04_rl_environment.ipynb             # MultiAgentSumoEnv space, transition & reward validation
-│   ├── 05_multi_agent_system.ipynb         # Topology-aware neighbor communication & CTDE setup
-│   ├── 06_dqn_agents.ipynb                 # Cooperative Multi-Agent Double DQN training & eval
-│   ├── 07_mappo_agents.ipynb               # CTDE Multi-Agent PPO (MAPPO) training & eval
-│   ├── 08_evaluation.ipynb                 # 10-seed matched evaluation & significance tests
-│   ├── 09_explainable_ai.ipynb             # SHAP, Surrogate Rule Trees, Saliency & Counterfactuals
-│   └── 10_final_integration.ipynb          # End-to-end demo (with SUMO-GUI toggle) & XAI panel
-├── reports/
-│   ├── evaluation/
-│   │   └── evaluation_summary.md           # Quantitative controller comparison summary
-│   └── implementation_report.md            # Complete Phase 2 implementation report
-├── results/
-│   ├── dqn/                                # Double DQN training & 10-seed evaluation logs/plots
-│   ├── evaluation/                         # Cross-controller comparison CSVs & plots
-│   ├── final_demo/                         # Live demo step traces & integrated dashboard plots
-│   ├── fixed_time/                         # Fixed-time baseline simulation metrics & plots
-│   ├── multi_agent_system/                 # Neighbor communication & CTDE verification artifacts
-│   ├── ppo/                                # CTDE MAPPO training & 10-seed evaluation logs/plots
-│   ├── rl_environment/                     # Environment validation & phase mapping logs
-│   └── xai/                                # SHAP, tree rules, saliency & counterfactual CSVs/plots
-├── src/
-│   ├── __init__.py
-│   ├── env.py                              # MultiAgentSumoEnv (BoxSpace, DiscreteSpace, safety masks)
-│   ├── agents.py                           # TrafficSignalAgent & MultiAgentSystem (neighbor messaging)
-│   ├── dqn.py                              # Cooperative Multi-Agent Double DQN
-│   ├── mappo.py                            # CTDE Multi-Agent PPO (decentralized actors + global critic)
-│   └── xai.py                              # KernelSHAP, Surrogate Trees, Gradient Saliency & Counterfactuals
-├── sumo_network/
-│   ├── signalized_network.net.xml          # 3x3 SUMO road & traffic-light network
-│   ├── test_routes.rou.xml                 # 250-vehicle traffic demand routes
-│   └── fixed_time.sumocfg                  # SUMO simulation configuration
+Phase 3/
+├── main.py                                 # Unified CLI (train / demo / eval / xai)
 ├── README.md
-└── requirements.txt
+├── requirements.txt
+├── models/
+│   ├── dqn/cooperative_dqn_best.pt         # Cooperative Double DQN (VAL_SEED = 999)
+│   ├── dqn_independent/independent_dqn_best.pt  # No-Neighbor Independent Double DQN
+│   └── ppo/ctde_mappo_best.pt              # CTDE MAPPO (VAL_SEED = 999)
+├── notebooks/
+│   ├── 01_environment_setup.ipynb
+│   ├── 02_traffic_simulation.ipynb
+│   ├── 03_fixed_time_baseline.ipynb
+│   ├── 04_rl_environment.ipynb
+│   ├── 05_multi_agent_system.ipynb
+│   ├── 06_dqn_agents.ipynb                 # 100 ep, switch_penalty=0.0, VAL_SEED=999
+│   ├── 07_mappo_agents.ipynb               # 100 ep, switch_penalty=0.0, VAL_SEED=999
+│   ├── 08_evaluation.ipynb                 # 10-seed eval, true coop ablation, timing, multi-demand
+│   ├── 09_explainable_ai.ipynb             # SHAP, Rule Trees, Saliency & Counterfactuals
+│   └── 10_final_integration.ipynb          # Live SUMO-GUI toggle & integrated XAI demo
+├── reports/
+│   ├── Phase_3_Final_Report.pdf            # Formatted final submission PDF report
+│   ├── implementation_report.md            # Complete Phase 3 report (Markdown)
+│   └── evaluation/evaluation_summary.md
+├── results/                                # Exported CSVs & plots across all stages
+├── src/                                    # Modular Python source (env, agents, dqn, mappo, xai)
+├── sumo_network/                           # 3x3 network + 100 / 250 / 500-vehicle route files
+└── tests/
+    └── smoke_test.py                       # Fast end-to-end verification test
 ```
 
 ---
 
-## Setup & Installation
+## Quick Start
 
-1. **Install Eclipse SUMO** and set `SUMO_HOME` (with `sumo` and `sumo-gui` available on `PATH`).
-2. **Install Python dependencies** (Python 3.10+):
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. **Execute Notebooks in Order (`01` through `10`):**
-   - `01`–`03`: Environment verification, SUMO traffic demand inspection, and Fixed-Time baseline.
-   - `04`–`05`: Multi-agent RL environment validation and topology-driven neighbor communication architecture.
-   - `06`–`07`: Training and 10-seed evaluation of **Cooperative Double DQN** and **CTDE MAPPO**.
-   - `08`–`09`: Unified 4-controller evaluation (`08`) and multi-method XAI interpretability suite (`09`).
-   - `10`: Integrated end-to-end demonstration and real-time XAI explanation panel.
+```bash
+pip install -r requirements.txt
+python tests/smoke_test.py
+```
 
----
+### CLI Usage (`main.py`)
+```bash
+# Train from scratch (100 episodes, disjoint VAL_SEED=999)
+python main.py --mode train --model dqn --episodes 100 --val-seed 999
+python main.py --mode train --model dqn_indep --episodes 100 --val-seed 999
+python main.py --mode train --model mappo --episodes 100 --val-seed 999
 
-## Running the Live Eclipse SUMO-GUI Demo
+# Run demos (add --gui --delay 80 for live Eclipse SUMO-GUI)
+python main.py --mode demo --model dqn --seed 42
+python main.py --mode demo --model mappo --gui --delay 80
+python main.py --mode demo --model dqn --routes heavy_routes.rou.xml
 
-1. Open `notebooks/10_final_integration.ipynb`.
-2. In **Cell 2**, change:
-   ```python
-   USE_GUI = True
-   GUI_DELAY_MS = 80
-   ```
-3. Run all cells. Eclipse SUMO-GUI will launch and visualize vehicles controlled simultaneously by the five trained cooperative RL agents (`Agent_A1`, `Agent_B0`, `Agent_B1`, `Agent_B2`, `Agent_C1`), followed by real-time SHAP, decision-rule, and counterfactual explanations.
+# Run evaluation & XAI
+python main.py --mode eval --seeds 42 101 102
+python main.py --mode xai --model dqn --seed 42
+```
 
 ---
 
-## Key Verified Results (10 Matched Seeds `[42, 101..109]`)
+## Verified Phase 3 Results (`10` Test Seeds `[42, 101..109]`, Disjoint `VAL_SEED = 999`)
 
-| Controller | Clearance Rate | Coop Reward (Mean ± Std) | Mean Network Queue (Veh) | Queue Reduction vs Fixed-Time | Mean Wait (veh-s) |
-|---|---:|---:|---:|---:|---:|
-| Fixed-Time (30s Cycle) | 100.0% | `-51.63 ± 2.02` | `5.54 ± 0.21` | `0.0%` | `53.39` |
-| Cooperative Heuristic | 100.0% | `-12.48 ± 1.07` | `1.76 ± 0.16` | `68.2%` | `6.09` |
-| **Cooperative Double DQN** | **100.0%** | **`-11.27 ± 0.84`** | **`1.58 ± 0.11`** | **`71.4%`** | **`5.77`** |
-| **CTDE MAPPO** | **100.0%** | `-12.48 ± 0.72` | `1.74 ± 0.10` | `68.6%` | `6.29` |
+| Controller | Clearance | Coop Reward (Mean ± Std) | Mean Queue (Veh) | Queue Reduction | Mean Wait (veh-s) | Pure Inference (ms/step) |
+|---|---:|---:|---:|---:|---:|---:|
+| Fixed-Time (30s Cycle) | `100.0%` | `-51.63 ± 2.02` | `5.54 ± 0.21` | `0.0%` | `53.39` | — |
+| Cooperative Heuristic | `100.0%` | `-12.48 ± 1.07` | `1.76 ± 0.16` | `68.2%` | `6.09` | — |
+| Independent DQN (Trained No-Neighbors) | `100.0%` | `-11.88 ± 0.91` | `1.67` | `69.8%` | `5.91` | — |
+| **Cooperative Double DQN** | **`100.0%`** | **`-11.36 ± 1.01`** | **`1.60 ± 0.14`** | **`71.1%`** | **`5.84`** | `0.206` |
+| **CTDE MAPPO** | **`100.0%`** | `-12.50 ± 0.75` | `1.73 ± 0.11` | `68.7%` | `6.14` | **`0.182`** |

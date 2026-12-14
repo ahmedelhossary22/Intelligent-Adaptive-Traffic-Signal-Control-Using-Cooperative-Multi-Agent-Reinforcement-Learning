@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<!-- generated on 2026-12-13 17:39:42.654707 by Eclipse SUMO randomTrips.py v1_29_0+0000-ce0d1696109
+<!-- generated on 2026-12-14 12:23:58.190148 by Eclipse SUMO randomTrips.py v1_29_0+0000-ce0d1696109
 <configuration>
     <net-file value="d:\HNU\Rl\project\Phase 2\sumo_network\test_network.net.xml"/>
     <route-file value="d:\HNU\Rl\project\Phase 2\sumo_network\test_routes.rou.xml"/>
