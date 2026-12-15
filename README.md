@@ -42,7 +42,7 @@ Phase 3/
 ## Quick Start
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements.txt 
 python tests/smoke_test.py
 ```
 
