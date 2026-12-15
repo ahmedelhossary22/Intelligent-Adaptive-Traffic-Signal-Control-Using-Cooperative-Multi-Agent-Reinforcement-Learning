@@ -43,7 +43,8 @@ Phase 3/
 
 ```bash
 pip install -r requirements.txt
-python tests/smoke_test.py
+python tests/unit_tests.py   # Offline unit tests (no SUMO/GPU required)
+python tests/smoke_test.py   # Full SUMO + PyTorch smoke test (requires SUMO_HOME)
 ```
 
 ### CLI Usage (`main.py`)
@@ -51,16 +52,18 @@ python tests/smoke_test.py
 # Train from scratch (100 episodes, disjoint VAL_SEED=999)
 python main.py --mode train --model dqn --episodes 100 --val-seed 999
 python main.py --mode train --model dqn_indep --episodes 100 --val-seed 999
-python main.py --mode train --model mappo --episodes 100 --val-seed 999
+python main.py --mode train --model mappo --episodes 100 --val-seed 999 --rollout-episodes 4 --switch-penalty 0.02
 
-# Run demos (add --gui --delay 80 for live Eclipse SUMO-GUI)
+# Run demos (headless by default; add --gui --delay 80 for live Eclipse SUMO-GUI)
 python main.py --mode demo --model dqn --seed 42
+python main.py --mode demo --model dqn_indep --seed 42
 python main.py --mode demo --model mappo --gui --delay 80
 python main.py --mode demo --model dqn --routes heavy_routes.rou.xml
 
-# Run evaluation & XAI
+# Run headless evaluation & XAI
 python main.py --mode eval --seeds 42 101 102
 python main.py --mode xai --model dqn --seed 42
+python main.py --mode xai --model dqn_indep --seed 42
 ```
 
 ---

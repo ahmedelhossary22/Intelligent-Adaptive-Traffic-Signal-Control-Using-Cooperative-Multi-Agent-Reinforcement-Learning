@@ -795,6 +795,10 @@ class MultiAgentSumoEnv:
                 "junction_id": tls_id,
                 "incoming_edges": self.junction_edge_map[tls_id]["incoming"],
                 "outgoing_edges": self.junction_edge_map[tls_id]["outgoing"],
+                "incoming_edge_sources": {
+                    edge_id: self.network.getEdge(edge_id).getFromNode().getID()
+                    for edge_id in self.junction_edge_map[tls_id]["incoming"]
+                },
                 "neighbors": self.neighbor_topology[tls_id],
                 "phase_green_edges": self.phase_green_edges[tls_id],
                 "state_space": self.observation_spaces[tls_id],

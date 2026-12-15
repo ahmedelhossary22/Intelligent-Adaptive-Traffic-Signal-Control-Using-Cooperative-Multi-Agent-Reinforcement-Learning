@@ -49,6 +49,7 @@ class TrafficSignalAgent:
         state_space: BoxSpace,
         action_space: DiscreteSpace,
         reward_spec: dict,
+        incoming_edge_sources: Optional[Dict[str, str]] = None,
     ) -> None:
         self.agent_id = agent_id
         self.tls_id = tls_id
@@ -56,6 +57,9 @@ class TrafficSignalAgent:
         self.neighbors = sorted(neighbors)
         self.incoming_edges = list(incoming_edges)
         self.outgoing_edges = list(outgoing_edges)
+        self.incoming_edge_sources: Dict[str, str] = (
+            dict(incoming_edge_sources) if incoming_edge_sources is not None else {}
+        )
         self.phase_green_edges = {k: list(v) for k, v in phase_green_edges.items()}
 
         # Incoming edge indices controlled by Action 0 vs Action 1
@@ -265,8 +269,11 @@ class TrafficSignalAgent:
 
             # Adjust approach pressures using connected neighbor messages
             for idx, edge_id in enumerate(self.incoming_edges):
-                upstream_node = edge_id[:2]
-                if upstream_node in self.received_messages:
+                upstream_node = self.incoming_edge_sources.get(edge_id)
+                if upstream_node is None and len(edge_id) >= 2:
+                    # Fallback for legacy 2-char junction-prefixed edge IDs when topology map is omitted
+                    upstream_node = edge_id[:2]
+                if upstream_node and upstream_node in self.received_messages:
                     nbr_queue = float(self.received_messages[upstream_node][0])
                     # Prioritize draining queues arriving from congested neighbors
                     pressure[idx] *= 1.0 + 0.5 * nbr_queue
@@ -332,6 +339,7 @@ class MultiAgentSystem:
                 state_space=spec["state_space"],
                 action_space=spec["action_space"],
                 reward_spec=spec["reward_spec"],
+                incoming_edge_sources=spec.get("incoming_edge_sources"),
             )
 
         self.communication_topology: Dict[str, List[str]] = {

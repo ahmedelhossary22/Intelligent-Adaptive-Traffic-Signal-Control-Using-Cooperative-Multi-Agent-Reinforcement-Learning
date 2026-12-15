@@ -72,9 +72,9 @@ All controllers achieve `100.0%` clearance across all three regimes. Under `500`
 
 ## 5. Explainable AI (XAI) Findings (Notebook 09)
 
-- **SHAP (`KernelExplainer`):** At central hub `Agent_B1`, neighbor messages (`nbr_*`) account for **`34.97%`** of SHAP attribution under Double DQN (`27.71%` at `C1`, `25.51%` at `B0`) and **`29.79%`** under CTDE MAPPO (`53.81%` at `C1`).
+- **SHAP (`KernelExplainer`):** At central hub `Agent_B1`, neighbor messages (`nbr_*`) account for **`36.67%`** of SHAP attribution under Double DQN (`28.25%` at `C1`, `26.00%` at `B0`) and **`31.52%`** under CTDE MAPPO (`53.64%` at `C1`, `29.66%` at `B0`).
 - **Surrogate Rule Trees (`max_depth <= 3`):** Out-of-sample test fidelity reaches **`72.2%–88.2%`** (Double DQN) and **`96.2%–100.0%`** (MAPPO, depth `1–3`).
-- **Gradient Saliency & Counterfactuals:** Centered Input×Gradient saliency correlates strongly with SHAP across all junctions (Spearman `rho = 0.757–0.901` for Double DQN, `p < 0.002`; `0.558–0.939` for MAPPO, `p < 0.002`). Counterfactual perturbations cleanly flip peak-congestion `Agent_B1` decisions (`L2 = 0.164` DQN via `queue_B2B1` & `wait_B0B1`; `L2 = 0.258` MAPPO via `nbr_B2_wait_mean` & `wait_B0B1`).
+- **Gradient Saliency & Counterfactuals:** Centered Input×Gradient saliency correlates strongly with SHAP across all junctions (Spearman `rho = 0.750–0.890` for Double DQN, `p < 0.002`; `0.657–0.921` for MAPPO, `p < 0.001`). Counterfactual perturbations cleanly flip peak-congestion `Agent_B1` decisions (`L2 = 0.164` DQN via `queue_B2B1` & `wait_B0B1`; `L2 = 0.258` MAPPO via `nbr_B2_wait_mean` & `wait_B0B1`).
 
 ---
 

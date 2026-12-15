@@ -43,11 +43,15 @@ def run_demo(model_name: str, seed: int, use_gui: bool, delay_ms: int, routes_fi
 
     if model_name == "dqn":
         ckpt = PROJECT_ROOT / "models" / "dqn" / "cooperative_dqn_best.pt"
+        if not ckpt.exists():
+            raise FileNotFoundError(f"Missing checkpoint for 'dqn': {ckpt}")
         policy_sys = MultiAgentDQN.load_checkpoint(ckpt, device="cpu", seed=seed)
         policy_fns = policy_sys.get_policy_fns(epsilon=0.0)
         label = "Cooperative Double DQN"
     elif model_name == "mappo":
         ckpt = PROJECT_ROOT / "models" / "ppo" / "ctde_mappo_best.pt"
+        if not ckpt.exists():
+            raise FileNotFoundError(f"Missing checkpoint for 'mappo': {ckpt}")
         policy_sys = MultiAgentPPO.load_checkpoint(ckpt, device="cpu", seed=seed)
         policy_fns = policy_sys.get_policy_fns(deterministic=True)
         label = "CTDE MAPPO"
@@ -80,25 +84,27 @@ def run_demo(model_name: str, seed: int, use_gui: bool, delay_ms: int, routes_fi
     print(f"Total Switches   : {int(stats_df['Switch_Count'].sum())}")
 
 
-def run_eval(seeds: list[int], routes_file: str | None) -> None:
+def run_eval(seeds: list[int], routes_file: str | None, use_gui: bool = False, delay_ms: int = 0) -> None:
     for m in ("dqn", "mappo"):
         for s in seeds:
-            run_demo(m, seed=s, use_gui=True, delay_ms=0, routes_file=routes_file)
+            run_demo(m, seed=s, use_gui=use_gui, delay_ms=delay_ms, routes_file=routes_file)
 
 
-def run_xai(model_name: str, seed: int) -> None:
-    env = MultiAgentSumoEnv(project_root=PROJECT_ROOT, use_gui=True)
-    mas = MultiAgentSystem(env=env, seed=seed)
+def run_xai(model_name: str, seed: int, use_gui: bool = False, delay_ms: int = 0) -> None:
     ckpt = (
         PROJECT_ROOT / "models" / "dqn" / "cooperative_dqn_best.pt"
         if model_name == "dqn"
         else PROJECT_ROOT / "models" / "ppo" / "ctde_mappo_best.pt"
     )
+    if not ckpt.exists():
+        raise FileNotFoundError(f"Missing checkpoint for '{model_name}': {ckpt}")
     model_sys = (
         MultiAgentDQN.load_checkpoint(ckpt, device="cpu", seed=seed)
         if model_name == "dqn"
         else MultiAgentPPO.load_checkpoint(ckpt, device="cpu", seed=seed)
     )
+    env = MultiAgentSumoEnv(project_root=PROJECT_ROOT, use_gui=use_gui, gui_delay=delay_ms)
+    mas = MultiAgentSystem(env=env, seed=seed)
     traj = collect_policy_trajectories(mas, model_sys, model_name, seeds=[seed])
     trees = fit_surrogate_rule_trees(traj, max_depth=3)
     hub = "Agent_B1"
@@ -126,9 +132,9 @@ def main() -> None:
     if args.mode == "demo":
         run_demo(args.model, args.seed, args.gui, args.delay, args.routes)
     elif args.mode == "eval":
-        run_eval(args.seeds, args.routes)
+        run_eval(args.seeds, args.routes, use_gui=args.gui, delay_ms=args.delay)
     elif args.mode == "xai":
-        run_xai(args.model, args.seed)
+        run_xai(args.model, args.seed, use_gui=args.gui, delay_ms=args.delay)
 
 
 if __name__ == "__main__":

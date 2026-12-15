@@ -271,13 +271,29 @@ class MAPPOAgent:
                 logits = self._masked_logits(self.actor(coop_obs_t[mb_idx_t]), masks_t[mb_idx_t])
                 dist = Categorical(logits=logits)
                 new_log_probs = dist.log_prob(actions_t[mb_idx_t])
-                entropy = dist.entropy().mean()
 
-                ratio = torch.exp(new_log_probs - old_log_probs_t[mb_idx_t])
-                mb_adv = adv_t[mb_idx_t]
-                surr1 = ratio * mb_adv
-                surr2 = torch.clamp(ratio, 1.0 - self.clip_epsilon, 1.0 + self.clip_epsilon) * mb_adv
-                policy_loss = -torch.min(surr1, surr2).mean() - self.entropy_coef * entropy
+                # Only free decision steps (both actions valid) have non-zero policy/entropy gradient
+                free_mask = masks_t[mb_idx_t].sum(dim=-1) > 1.5
+                if bool(free_mask.any()):
+                    entropy = dist.entropy()[free_mask].mean()
+                    ratio = torch.exp(new_log_probs[free_mask] - old_log_probs_t[mb_idx_t][free_mask])
+                    mb_adv = adv_t[mb_idx_t][free_mask]
+                    surr1 = ratio * mb_adv
+                    surr2 = torch.clamp(ratio, 1.0 - self.clip_epsilon, 1.0 + self.clip_epsilon) * mb_adv
+                    policy_loss = -torch.min(surr1, surr2).mean() - self.entropy_coef * entropy
+                    with torch.no_grad():
+                        approx_kl = (old_log_probs_t[mb_idx_t][free_mask] - new_log_probs[free_mask]).mean().item()
+                        clip_frac = ((ratio - 1.0).abs() > self.clip_epsilon).float().mean().item()
+                else:
+                    entropy = dist.entropy().mean()
+                    ratio = torch.exp(new_log_probs - old_log_probs_t[mb_idx_t])
+                    mb_adv = adv_t[mb_idx_t]
+                    surr1 = ratio * mb_adv
+                    surr2 = torch.clamp(ratio, 1.0 - self.clip_epsilon, 1.0 + self.clip_epsilon) * mb_adv
+                    policy_loss = -torch.min(surr1, surr2).mean() - self.entropy_coef * entropy
+                    with torch.no_grad():
+                        approx_kl = (old_log_probs_t[mb_idx_t] - new_log_probs).mean().item()
+                        clip_frac = ((ratio - 1.0).abs() > self.clip_epsilon).float().mean().item()
 
                 values_pred = self.critic(global_obs_t[mb_idx_t])
                 value_loss = self.value_loss_coef * nn.functional.mse_loss(values_pred, ret_t[mb_idx_t])
@@ -291,10 +307,6 @@ class MAPPOAgent:
                 value_loss.backward()
                 nn.utils.clip_grad_norm_(self.critic.parameters(), self.max_grad_norm)
                 self.critic_optimizer.step()
-
-                with torch.no_grad():
-                    approx_kl = (old_log_probs_t[mb_idx_t] - new_log_probs).mean().item()
-                    clip_frac = ((ratio - 1.0).abs() > self.clip_epsilon).float().mean().item()
 
                 p_losses.append(float(policy_loss.item()))
                 v_losses.append(float(value_loss.item()))
